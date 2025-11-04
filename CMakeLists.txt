@@ -17,7 +17,7 @@ qt_add_qml_module(appHansoSW
     VERSION 1.0
     QML_FILES
         main.qml
-        components/SplashScreen.qml    
+        components/SplashScreen.qml
         components/AdminMode.qml
         components/PreheatScreen.qml
         components/CategorySelect.qml
@@ -50,3 +50,4 @@ target_compile_definitions(appHansoSW
     PRIVATE $<$<OR:$<CONFIG:Debug>,$<CONFIG:RelWithDebInfo>>:QT_QML_DEBUG>)
 target_link_libraries(appHansoSW
     PRIVATE Qt6::Quick Qt6::QuickControls2 Qt6::QuickLayouts)
+install(TARGETS appHansoSW RUNTIME DESTINATION /usr/bin)
