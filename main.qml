@@ -11,7 +11,7 @@ ApplicationWindow {
 
 
     //Reading Config
-    property string cfgFile: appRunDir + "/config.ini"
+    property string cfgFile: "/usr/share/hanso/config.ini"
     Settings { id: sysinf;    category: "system"; fileName: cfgFile }
     Settings { id: paths;  category: "paths";  fileName: cfgFile}
     Settings { id: tm;     category: "timing"; fileName: cfgFile }
@@ -50,8 +50,8 @@ ApplicationWindow {
     Component {
             id: splashC
             SplashScreen {
-                logoSource: "file:/" + appRunDir + logoPath
-                splashImgSource: "file:/" + appRunDir + splashImgPath
+                logoSource: "file:/"  + logoPath
+                splashImgSource: "file:/" + splashImgPath
                 productName: win.productName
                 model: win.model
                 website: win.website
@@ -66,7 +66,7 @@ ApplicationWindow {
     Component {
            id: preheatC
            PreheatScreen {
-               logoSource: "file:/" + appRunDir + logoPath
+               logoSource: "file:/" + logoPath
                productName: win.productName
                holdMs: 3000
                onFinished:   win.appState = "categoryC"
@@ -76,7 +76,7 @@ ApplicationWindow {
     Component {
            id: categoryC
            CategorySelect {
-               logoSource: "file:/" + appRunDir + logoPath
+               logoSource: "file:/" + logoPath
                csSSelectMsg: win.csSSelectMsg
                csNameButton1: win.csNameButton1
                csNameButton2: win.csNameButton2
